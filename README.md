@@ -1,45 +1,38 @@
-# Bhushan.sys ⚡
+# Bhushan Wayal: portfolio
 
-A high-performance, single-page developer portfolio featuring a dark, hacker-inspired aesthetic. Designed to reflect the brand of a "black-box systems engineer," this portfolio showcases enterprise-level backend engineering, low-level C++ architectures, and offensive security research.
+Next.js (App Router) + TypeScript + Tailwind CSS. Deployed on Vercel.
 
-## 🚀 Features
+## Run it
 
-- **Interactive Terminal Widget**: A sleek, draggable, and interactive terminal overlay that simulates a boot-up sequence and responds to basic command-line inputs (e.g., `help`, `whoami`, `clear`).
-- **Live SVG Data Flows**: Animated, SVG-based topological diagrams that illustrate complex system architectures such as the **Aegis DPI** engine and **O(1) Post-Quantum Cryptography** authentication gateways.
-- **Glassmorphism & Neon Accents**: A heavy glassmorphic UI using backdrop filters and deep translucent backgrounds, accented by dynamic green and cyan neon glows.
-- **Magnetic Micro-Animations**: Buttons and project cards utilize custom magnetic-lift physics and subtle 3D perspective tilts for an incredibly tactile user experience.
-- **Custom Cyber Cursor**: A custom-engineered viewport cursor with smooth trailing glow mechanics that react to interactive DOM elements.
-- **Fully Responsive**: Fluid scaling and flex grids ensure the portfolio looks seamless on 4K monitors, tablets, and mobile devices.
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+```
 
-## 🛠️ Technology Stack
+## Change the content
 
-- **Core**: HTML5, CSS3, JavaScript (ES6+)
-- **Design Methodology**: Vanilla CSS with customized variable tokens, zero CSS frameworks (no Tailwind/Bootstrap dependency).
-- **Icons**: Devicon & FontAwesome.
-- **Forms**: Integrated with FormSubmit for seamless, backend-free contact transmission.
+Every word, number and link lives in [`content/site.ts`](content/site.ts). Components only read from it.
 
-## ⚙️ Running Locally
+- **Add a featured project:** add an object to `featured`. It gets a page at `/work/<slug>` automatically.
+- **Add a smaller project:** add an object to `moreBuilds`.
+- **Unconfirmed facts:** put the note in a `todo` field. In development it shows as a red dashed tag; in production it is hidden. Keep `openTodos` at the bottom of the file up to date.
 
-Because this project is built entirely with vanilla web technologies, no build step or package installation is required. 
+## Design tokens
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/wayalbhushan/Bhushan.sys.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd Bhushan.sys
-   ```
-3. Open `index.html` in your favorite web browser, or use a local development server (like VS Code Live Server or Python's HTTP server) for the best experience:
-   ```bash
-   python -m http.server 8000
-   ```
-   Then visit `http://localhost:8000`.
+Colours and fonts are set once in [`app/globals.css`](app/globals.css) (`@theme`) and [`app/layout.tsx`](app/layout.tsx).
 
-## 📡 Contact & Links
+- Themes: dark by default, light via the toggle in the header. Each theme's colours are CSS variables at the top of `globals.css`; the choice is saved in `localStorage`.
+- Fonts: Anybody (headlines), Geologica (body), Doto (digits in big numbers only; `BigNumber` sets symbols like `%` in Geologica).
+- Icons: [Lucide](https://lucide.dev). Which icon goes with which project, skill group or section is set in `components/icons.tsx`.
+- Orange (`signal`) is only for moving requests in the diagram. Never for text.
 
-- **GitHub**: [@wayalbhushan](https://github.com/wayalbhushan)
-- **LinkedIn**: [Bhushan Wayal](https://www.linkedin.com/in/bhushan-wayal-b71w44/)
+## Layout
 
----
-*Engineered with C++, Python & Caffeine.*
+```
+app/                 routes (home, /work/[slug])
+components/          UI pieces
+content/site.ts      all content
+docs/                research, concepts and the build plan
+legacy/              the previous static site, kept for reference
+```

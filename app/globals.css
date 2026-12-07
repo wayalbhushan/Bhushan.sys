@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* Design tokens. Change colours and fonts here only.
+   Colours are CSS variables so the theme toggle can swap them.
+   Dark is the default; [data-theme="light"] is the paper version. */
+:root,
+[data-theme="dark"] {
+  --paper: #15181c;
+  --paper-raised: #1d2126;
+  --paper-sunk: #101215;
+  --ink: #ebe9e2;
+  --muted: #a3a8a2;
+  --line: #2e343b;
+  --signal: #ff6a33;
+  --reject: #ff6b7d;
+  --accent-mix: 62%; /* project accents are lightened so they stay readable */
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --paper: #f2f0e9;
+  --paper-raised: #fbfaf6;
+  --paper-sunk: #e8e5db;
+  --ink: #121412;
+  --muted: #4a4f49;
+  --line: #d8d4c8;
+  --signal: #ff5b1f;
+  --reject: #c2253a;
+  --accent-mix: 100%;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-signal: var(--signal); /* moving requests only, never body text */
+  --color-reject: var(--reject);
+}
+
+@theme {
+  --font-display: var(--font-anybody), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
+  --font-dots: var(--font-doto), ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    transition: background-color 0.25s, color 0.25s;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  a {
+    text-underline-offset: 0.18em;
+  }
+}
+
+/* Set --accent inline on an element; these read a theme-safe version of it. */
+@utility text-accent {
+  color: color-mix(in oklab, var(--accent) var(--accent-mix), white);
+}
+@utility bg-accent-soft {
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
+}
+@utility border-accent {
+  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+}
+
+/* The theme toggle shows the icon for the theme you would switch to. */
+[data-theme="light"] .when-dark,
+:root:not([data-theme="light"]) .when-light {
+  display: none;
+}
+
+@utility font-condensed {
+  font-family: var(--font-display);
+  font-stretch: 72%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
