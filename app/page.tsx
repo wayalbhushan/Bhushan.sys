@@ -1,32 +1,40 @@
 import Link from "next/link";
 import { ViewTransition, type CSSProperties } from "react";
-import { ArrowRight, ArrowUpRight, Briefcase, Compass, FileText, Layers, Mail, MapPin, Medal, Package, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Layers, Mail, Sparkles } from "lucide-react";
 import { BigNumber } from "@/components/big-number";
 import { Container, Section } from "@/components/container";
 import { SystemDiagram, type DiagramNode } from "@/components/system-diagram";
+import { projectIcon, proofIcons } from "@/components/icons";
+import { AchievementsSection, ContactSection } from "@/components/home/closing";
+import { KorelexSection } from "@/components/home/korelex";
+import { MethodSection } from "@/components/home/method";
+import { MoreBuildsSection } from "@/components/home/more-builds";
+import { SkillsExplorer, type SkillProject } from "@/components/home/skills-explorer";
 import {
-  achievementIcons,
-  GitHubIcon,
-  habitIcons,
-  LinkedInIcon,
-  projectIcon,
-  proofIcons,
-  scanPathIcons,
-  skillIcon,
-} from "@/components/icons";
-import { Todo } from "@/components/todo";
-import {
-  achievements,
   diagram,
   experience,
   featured,
-  howIWork,
   identity,
   moreBuilds,
   proofStrip,
   skills,
   getProject,
 } from "@/content/site";
+
+/** Every project the Skills section can light up. */
+const skillProjects: SkillProject[] = [
+  ...featured.map((p) => ({ id: p.slug, name: p.name, href: `/work/${p.slug}`, accent: p.accent, proves: p.proves, tag: "Featured", featured: true })),
+  {
+    id: diagram.korelexNode.id,
+    name: diagram.korelexNode.name,
+    href: diagram.korelexNode.href,
+    accent: diagram.korelexNode.accent,
+    proves: experience.korelex.stack,
+    tag: "Korelex AI",
+    featured: true,
+  },
+  ...moreBuilds.map((p) => ({ id: p.name, name: p.name, href: p.repo, accent: "#7A8699", proves: p.proves, tag: "More builds", featured: false })),
+];
 
 function toNode(slug: string): DiagramNode {
   const p = getProject(slug);
@@ -51,7 +59,6 @@ function IconTile({ icon: Icon, className = "" }: { icon: React.ElementType; cla
 }
 
 export default function Home() {
-  const k = experience.korelex;
   return (
     <>
       {/* Hero */}
@@ -104,38 +111,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <Section id="now" icon={Briefcase} label={`Now · ${k.company} · ${k.from} to present`} title={k.headline}>
-        <p className="max-w-3xl text-lg leading-relaxed">{k.summary}</p>
-
-        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {k.metrics.map((m) => (
-            <li key={m.value} className="rounded-2xl border border-line bg-paper-raised p-5">
-              <BigNumber value={m.value} className="text-5xl" />
-              <span className="mt-3 block text-sm leading-snug text-muted">{m.label}</span>
-            </li>
-          ))}
-        </ul>
-
-        <h3 className="mt-14 mb-5 flex items-center gap-2 text-xs tracking-[0.12em] text-muted uppercase">
-          <Package className="size-4" aria-hidden /> Three ways to run a scan
-        </h3>
-        <ol className="grid gap-3 md:grid-cols-3">
-          {k.scanPaths.map((s, i) => (
-            <li key={s.title} className="relative rounded-2xl border border-line p-5">
-              <div className="flex items-center gap-3">
-                <IconTile icon={scanPathIcons[i]} />
-                <span className="font-condensed text-xl font-extrabold">{s.title}</span>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{s.promise}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {k.stack.map((s) => (
-            <Chip key={s}>{s}</Chip>
-          ))}
-        </div>
-      </Section>
+      <KorelexSection />
 
       <Section id="work" icon={Layers} label="Featured work" title="Six things I built, and how I know they work.">
         <ol className="grid gap-3">
@@ -184,123 +160,17 @@ export default function Home() {
         </ol>
       </Section>
 
-      <Section id="more" icon={Package} label="More builds" title="Smaller projects and research.">
-        <ul className="grid gap-3 md:grid-cols-2">
-          {moreBuilds.map((p) => (
-            <li key={p.name} className="flex flex-col rounded-2xl border border-line p-5">
-              <h3 className="flex items-center justify-between gap-3 font-medium">
-                <span className="font-condensed text-xl font-extrabold">
-                  {p.name}
-                  <Todo note={p.todo} />
-                </span>
-                {p.repo && (
-                  <a
-                    href={p.repo}
-                    aria-label={`${p.name} source on GitHub`}
-                    className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-paper-raised hover:text-ink"
-                  >
-                    <GitHubIcon className="size-5" />
-                  </a>
-                )}
-              </h3>
-              <p className="mt-1 flex-1 text-sm leading-relaxed text-muted">{p.line}</p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {p.stack.map((s) => (
-                  <Chip key={s}>{s}</Chip>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <MoreBuildsSection />
 
-      <Section id="method" icon={Compass} label="How I work" title="Four habits, each with a real example.">
-        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-          {howIWork.map((h, i) => (
-            <li key={h.title} className="rounded-2xl border border-line p-5">
-              <div className="flex items-center justify-between">
-                <IconTile icon={habitIcons[i]} />
-                <span className="font-dots text-2xl font-black text-muted">0{i + 1}</span>
-              </div>
-              <h3 className="font-condensed mt-5 text-2xl leading-tight font-extrabold">{h.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{h.body}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <MethodSection />
 
       <Section id="skills" icon={Sparkles} label="Skills" title="Each skill points at the project that proves it.">
-        <dl className="grid gap-3 md:grid-cols-2">
-          {Object.entries(skills).map(([group, list]) => {
-            const Icon = skillIcon[group];
-            return (
-              <div key={group} className="rounded-2xl border border-line p-5">
-                <dt className="flex items-center gap-3 font-condensed text-xl font-extrabold">
-                  <IconTile icon={Icon} />
-                  {group}
-                </dt>
-                <dd className="mt-4 flex flex-wrap gap-1.5">
-                  {list.map((s) => (
-                    <Chip key={s}>{s}</Chip>
-                  ))}
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
+        <SkillsExplorer groups={skills} projects={skillProjects} />
       </Section>
 
-      <Section id="achievements" icon={Medal} label="Achievements and leadership" title="Security work outside the code.">
-        <ul className="grid gap-3 md:grid-cols-2">
-          {achievements.map((a, i) => (
-            <li key={a.title} className="flex gap-4 rounded-2xl border border-line p-5">
-              <IconTile icon={achievementIcons[i]} />
-              <div>
-                <h3 className="font-condensed text-xl font-extrabold">{a.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{a.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <AchievementsSection />
 
-      <Section id="contact" icon={Mail} label="Contact" title={`Looking for ${identity.lookingFor}`}>
-        <p className="flex items-center gap-2 text-lg text-muted">
-          <MapPin className="size-5" aria-hidden /> {identity.location}
-        </p>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { href: `mailto:${identity.email}`, label: "Email", detail: identity.email, icon: Mail },
-            { href: identity.links.github, label: "GitHub", detail: "wayalbhushan", icon: GitHubIcon },
-            { href: identity.links.linkedin, label: "LinkedIn", detail: "Profile", icon: LinkedInIcon },
-            { href: identity.resume.href, label: "Resume", detail: "PDF", icon: FileText, todo: identity.resume.todo },
-          ]
-            .filter((c) => c.href || process.env.NODE_ENV !== "production")
-            .map((c) => {
-            const body = (
-              <>
-                <IconTile icon={c.icon} />
-                <span className="min-w-0">
-                  <span className="block font-medium">{c.label}</span>
-                  <span className="block truncate text-sm text-muted">{c.detail}</span>
-                  <Todo note={c.todo} />
-                </span>
-              </>
-            );
-            return (
-              <li key={c.label}>
-                {c.href ? (
-                  <a href={c.href} className="flex items-center gap-3 rounded-2xl border border-line p-4 no-underline hover:bg-paper-raised">
-                    {body}
-                  </a>
-                ) : (
-                  <div className="flex items-center gap-3 rounded-2xl border border-dashed border-line p-4 opacity-70">{body}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
+      <ContactSection />
     </>
   );
 }

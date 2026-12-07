@@ -1,4 +1,14 @@
 import {
+  Atom,
+  GitMerge,
+  KeyRound,
+  LockKeyhole,
+  MessageSquareQuote,
+  RadioTower,
+  Receipt,
+  Repeat2,
+  ScanSearch,
+  Wallet,
   Award,
   BadgeCheck,
   Boxes,
@@ -37,6 +47,20 @@ export const projectIcon: Record<string, LucideIcon> = {
   nexusdb: Boxes,
   "aegis-dpi": Split,
   cursorwire: MousePointer2,
+};
+
+/** Keyed by project name in `moreBuilds`. */
+export const buildIcon: Record<string, LucideIcon> = {
+  SplitLedger: Receipt,
+  MeshPay: RadioTower,
+  "Lenny Growth Assistant": MessageSquareQuote,
+  VaultX: LockKeyhole,
+  FinTrack: Wallet,
+  "BFV-PQC": Atom,
+  "Identity Reconciliation": GitMerge,
+  "VulnSense-Pro": ScanSearch,
+  Nonce: KeyRound,
+  SplitSettle: Repeat2,
 };
 
 /** Keyed by the group names in `skills`. */

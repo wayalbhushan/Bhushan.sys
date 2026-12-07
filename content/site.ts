@@ -147,7 +147,7 @@ export const experience = {
       "Customers see every AI model, AI package and MCP server in their code, with prioritised risks and ready-made fix prompts for AI coding assistants.",
     repo: "https://github.com/korelex/aibom",
     aibom: {
-      line: "aibom: the company's open-source AI supply-chain scanner.",
+      line: "The company's open-source AI supply-chain scanner.",
       facts: [
         "Public on GitHub, Apache 2.0.",
         "Runs on Windows and Linux.",
