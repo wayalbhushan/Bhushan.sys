@@ -16,6 +16,9 @@ Every word, number and link lives in [`content/site.ts`](content/site.ts). Compo
 
 - **Add a featured project:** add an object to `featured`. It gets a page at `/work/<slug>` automatically.
 - **Add a smaller project:** add an object to `moreBuilds`.
+- **Project previews:** put images in `public/work/` and set `preview.src` (`screenshot`), `preview.poster` (`live`) or paste real output into `preview.lines` (`terminal`). With nothing set, production shows only the "How it works" diagram.
+- **How it works:** each project's `flow` lanes. Use only facts already in the file.
+- **Page layout:** each project's `layout` is `split`, `wide` or `story`.
 - **Unconfirmed facts:** put the note in a `todo` field. In development it shows as a red dashed tag; in production it is hidden. Keep `openTodos` at the bottom of the file up to date.
 
 ## Design tokens

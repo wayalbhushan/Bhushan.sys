@@ -137,3 +137,9 @@
 [data-paused="true"] .travel-down {
   animation-play-state: paused;
 }
+
+/* Opening a project: its icon and name grow from the work list into the page. */
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out-soft);
+}

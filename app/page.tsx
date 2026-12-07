@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { ViewTransition, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, Briefcase, Compass, FileText, Layers, Mail, MapPin, Medal, Package, Sparkles } from "lucide-react";
 import { BigNumber } from "@/components/big-number";
 import { Container, Section } from "@/components/container";
@@ -150,12 +150,16 @@ export default function Home() {
                 >
                   <span className="flex items-center gap-4">
                     <span className="w-6 text-sm text-muted tabular-nums">0{i + 1}</span>
-                    <span className="bg-accent-soft text-accent grid size-14 place-items-center rounded-2xl">
-                      <Icon className="size-7" aria-hidden />
-                    </span>
+                    <ViewTransition name={`icon-${p.slug}`} share="morph" default="none">
+                      <span className="bg-accent-soft text-accent grid size-14 place-items-center rounded-2xl">
+                        <Icon className="size-7" aria-hidden />
+                      </span>
+                    </ViewTransition>
                   </span>
                   <span className="min-w-0">
-                    <span className="font-condensed text-accent block text-3xl font-extrabold md:text-4xl">{p.name}</span>
+                    <ViewTransition name={`name-${p.slug}`} share="morph" default="none">
+                      <span className="font-condensed text-accent block w-fit text-3xl font-extrabold md:text-4xl">{p.name}</span>
+                    </ViewTransition>
                     <span className="mt-1 block text-muted">{p.tagline}</span>
                     <span className="mt-3 flex flex-wrap gap-1.5">
                       {p.stack.slice(0, 5).map((s) => (

@@ -16,13 +16,28 @@ export type PreviewKind =
   | "live" // embedded live demo
   | "interactive"; // in-site demo that runs the real algorithm
 
+/** One lane of a "how it works" diagram. Every label must be a fact from this file. */
+export type FlowLane = {
+  title?: string;
+  /** Several sources that merge into the first step (drawn as a fan-in). */
+  inputs?: string[];
+  steps: string[];
+};
+
 export type Preview = {
   kind: PreviewKind;
   /** Path under /public, or URL for `live`. Empty until provided. */
   src?: string;
+  /** Still image shown before a live demo loads. Path under /public. */
+  poster?: string;
+  /** Real terminal output, pasted as-is. Never edited or invented. */
+  lines?: string[];
   alt: string;
   todo?: string;
 };
+
+/** Page arrangement, so project pages don't all look the same. */
+export type ProjectLayout = "split" | "wide" | "story";
 
 export type Metric = {
   value: string;
@@ -50,6 +65,9 @@ export type Project = {
   /** Skills from `skills` that this project proves. */
   proves: string[];
   preview: Preview;
+  /** "How it works", drawn from the facts above. */
+  flow: FlowLane[];
+  layout: ProjectLayout;
   todo?: string[];
 };
 
@@ -233,6 +251,14 @@ export const featured: Project[] = [
       alt: "Warden gateway logs showing requests, a rate-limited request and an MCP tool call",
       todo: "TODO(bhushan): real terminal output from a Warden run",
     },
+    flow: [
+      { title: "Every request", steps: ["Client", "Warden: routing, auth, rate limit", "Backend services"] },
+      {
+        title: "AI agent over MCP",
+        steps: ["AI agent", "Warden MCP server", "Recent scans · Findings for one scan · Critical summary"],
+      },
+    ],
+    layout: "split",
     todo: [
       "TODO(bhushan): README also covers injection, SSRF and BOLA detection and an OpenAPI scanner. Add?",
     ],
@@ -268,10 +294,21 @@ export const featured: Project[] = [
     stack: ["Python", "FastAPI", "Gemini", "Groq"],
     proves: ["Python", "FastAPI", "LLM evaluation", "LLM-as-judge", "Gemini", "Groq"],
     preview: {
-      kind: "clip",
-      alt: "SupportLens classifying a message, drafting a reply and choosing to send or escalate",
-      todo: "Capture from the live Streamlit app",
+      kind: "screenshot",
+      src: "/work/supportlens.png",
+      alt: "SupportLens live app: a test-set message sorted as an account or login problem, escalated to a person, with the drafted reply",
     },
+    flow: [
+      {
+        steps: [
+          "Incoming message",
+          "Sorted into 1 of 8 intents",
+          "Reply drafted from approved past replies",
+          "Send it, or hand it to a person",
+        ],
+      },
+    ],
+    layout: "wide",
   },
   {
     slug: "astra",
@@ -312,6 +349,14 @@ export const featured: Project[] = [
       alt: "ASTRA risk score view with SHAP explanation and certificate pivot",
       todo: "TODO(bhushan): screenshots from a local ASTRA run",
     },
+    flow: [
+      {
+        inputs: ["Dual Random Forest ensemble", "VirusTotal results", "Sandbox behaviour", "Signing certificate"],
+        steps: ["Risk score 0 to 100", "SHAP explanation on every verdict"],
+      },
+      { title: "Campaigns", steps: ["Certificate Pivot Engine", "Apps signed by the same certificate", "STIX 2.1 IOC export"] },
+    ],
+    layout: "story",
   },
   {
     slug: "nexusdb",
@@ -347,6 +392,11 @@ export const featured: Project[] = [
       alt: "NexusDB Next.js console and benchmark chart",
       todo: "TODO(bhushan): console screenshot and benchmark output",
     },
+    flow: [
+      { title: "Search", steps: ["Query vector", "Hand-written HNSW graph index", "SIMD (AVX) distance math", "Nearest results"] },
+      { title: "Offline RAG", steps: ["Question", "NexusDB retrieval", "Ollama", "Answer, observed in the Next.js console"] },
+    ],
+    layout: "wide",
   },
   {
     slug: "aegis-dpi",
@@ -379,6 +429,18 @@ export const featured: Project[] = [
       alt: "Aegis DPI report: packet counts, applications found and dropped flows",
       todo: "TODO(bhushan): real terminal output from an Aegis DPI run",
     },
+    flow: [
+      {
+        steps: [
+          "Raw PCAP file",
+          "Packets parsed by hand",
+          "FNV-1a on the five-tuple pins each connection to one worker",
+          "TLS Client Hello server name",
+          "Allow, or drop blocked applications",
+        ],
+      },
+    ],
+    layout: "split",
   },
   {
     slug: "cursorwire",
@@ -408,8 +470,21 @@ export const featured: Project[] = [
     preview: {
       kind: "live",
       src: "https://cursor-wire.vercel.app/",
-      alt: "CursorWire running live: shared cursors on one canvas",
+      poster: "/work/cursorwire.png",
+      alt: "CursorWire running live: connected, three peers, another visitor's cursor on the shared canvas",
     },
+    flow: [
+      {
+        steps: [
+          "Cursor moves",
+          "Throttled to 30 updates/s",
+          "Native WebSocket",
+          "Late packets dropped by sequence number",
+          "100 ms interpolation on every screen",
+        ],
+      },
+    ],
+    layout: "wide",
   },
 ];
 
@@ -542,7 +617,7 @@ export const openTodos = [
   "Aegis DPI: 1/4/16 vs README 1/2/4",
   "Warden: add injection, SSRF, BOLA detection from README?",
   "Repo URLs: VulnSense-Pro, Nonce, SplitSettle (plus what changed)",
-  "Project previews: screenshots and terminal output",
+  "Project previews: ASTRA and NexusDB screenshots, Warden and Aegis DPI terminal output",
 ] as const;
 
 export const getProject = (slug: string) => featured.find((p) => p.slug === slug);
