@@ -57,6 +57,8 @@ export type Project = {
   repo: string;
   live?: string;
   liveNote?: string;
+  /** Backend that sleeps on free hosting. The project page pings it so it wakes before you open the demo. */
+  wakeUrl?: string;
   problem: string;
   built: string[];
   hardest: string;
@@ -451,6 +453,7 @@ export const featured: Project[] = [
     repo: "https://github.com/wayalbhushan/CursorWire",
     live: "https://cursor-wire.vercel.app/",
     liveNote: "Server on Render. Takes about 20 s to connect when asleep.",
+    wakeUrl: "https://cursorwire.onrender.com/",
     problem:
       "Live cursors for everyone in a room, on the native WebSocket API alone.",
     built: [
@@ -602,6 +605,18 @@ export const diagram = {
   /** Featured projects drawn behind the gateway, top to bottom after aibom. */
   services: ["supportlens", "astra", "nexusdb", "aegis-dpi", "cursorwire"],
   caption: "My projects drawn as one system. Each box opens the project.",
+} as const;
+
+/**
+ * The hidden CTF: 3 short steps. Nothing here looks like a real secret
+ * (no key-shaped strings), so scanners won't flag it.
+ */
+export const ctf = {
+  /** Printed in the browser console. Decodes to "/ctf". */
+  consoleHint: "L2N0Zg==",
+  step2Header: { key: "x-next-step", value: "/ctf/rootrush" },
+  /** Hex of the final flag, shown on step 3 for the visitor to decode. */
+  flagHex: "42577b796f755f726561645f7468655f686561646572737d",
 } as const;
 
 /** Every TODO left on the site, so nothing ships unnoticed. */

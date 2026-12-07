@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ViewTransition, type CSSProperties } from "react";
+import { Suspense, ViewTransition, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, Layers, Mail, Sparkles } from "lucide-react";
 import { BigNumber } from "@/components/big-number";
 import { Container, Section } from "@/components/container";
 import { SystemDiagram, type DiagramNode } from "@/components/system-diagram";
 import { projectIcon, proofIcons } from "@/components/icons";
 import { AchievementsSection, ContactSection } from "@/components/home/closing";
+import { GitHubFeed } from "@/components/home/github-feed";
 import { KorelexSection } from "@/components/home/korelex";
 import { MethodSection } from "@/components/home/method";
 import { MoreBuildsSection } from "@/components/home/more-builds";
@@ -108,6 +109,10 @@ export default function Home() {
               </li>
             ))}
           </ul>
+
+          <Suspense fallback={null}>
+            <GitHubFeed />
+          </Suspense>
         </Container>
       </section>
 

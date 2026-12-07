@@ -5,6 +5,7 @@ import { ViewTransition, type CSSProperties, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Hammer, Mountain, Target, Workflow } from "lucide-react";
 import { BigNumber } from "@/components/big-number";
 import { Container } from "@/components/container";
+import { DemoStatus } from "@/components/demo-status";
 import { FlowDiagram } from "@/components/flow-diagram";
 import { GitHubIcon, projectIcon } from "@/components/icons";
 import { ProjectPreview } from "@/components/project-preview";
@@ -111,7 +112,11 @@ function Links({ p }: { p: Project }) {
           Live demo <ArrowUpRight className="size-4" aria-hidden />
         </a>
       )}
-      {p.liveNote && <span className="w-full text-xs text-muted md:text-right">{p.liveNote}</span>}
+      {p.wakeUrl ? (
+        <DemoStatus url={p.wakeUrl} />
+      ) : (
+        p.liveNote && <span className="w-full text-xs text-muted md:text-right">{p.liveNote}</span>
+      )}
     </div>
   );
 }

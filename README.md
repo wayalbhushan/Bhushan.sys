@@ -39,3 +39,10 @@ content/site.ts      all content
 docs/                research, concepts and the build plan
 legacy/              the previous static site, kept for reference
 ```
+
+## Live bits
+
+- **Latest commits** (under the hero diagram): your newest commit in each repo the site lists, refreshed every few hours (`lib/github.ts`). Works without a token; set `GITHUB_TOKEN` in Vercel for a higher rate limit. If GitHub is down the strip is hidden.
+- **Demo status:** a project with `wakeUrl` pings that server when its page opens, which wakes it, and says whether it answered.
+- **Console message and hidden CTF:** step 1 is printed in the browser console, step 2 is the `x-next-step` header on `/ctf` (set in `next.config.ts`), step 3 is `/ctf/rootrush`. Values live in `ctf` in `content/site.ts`.
+- **"Your browser just told me":** in the footer, computed in the visitor's browser and never sent.
