@@ -59,4 +59,4 @@ legacy/              the previous static site, kept for reference
 
 ## Deploying
 
-The Vercel project is linked to this GitHub repo, so every push to `main` deploys to production and every other branch gets a preview URL. To deploy by hand: `npx vercel --prod`.
+Live at https://bhushan-sys.vercel.app. The Vercel project `bhushan-sys` is connected to this GitHub repo, so every push to `main` deploys to production and other branches get preview URLs. `vercel.json` pins the framework to Next.js. To deploy by hand: `npx vercel --prod`.
