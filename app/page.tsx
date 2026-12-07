@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, Briefcase, Compass, FileText, Layers, Mail, MapPin, Medal, Package, Sparkles } from "lucide-react";
 import { BigNumber } from "@/components/big-number";
 import { Container, Section } from "@/components/container";
+import { SystemDiagram, type DiagramNode } from "@/components/system-diagram";
 import {
   achievementIcons,
   GitHubIcon,
@@ -16,6 +17,7 @@ import {
 import { Todo } from "@/components/todo";
 import {
   achievements,
+  diagram,
   experience,
   featured,
   howIWork,
@@ -23,7 +25,14 @@ import {
   moreBuilds,
   proofStrip,
   skills,
+  getProject,
 } from "@/content/site";
+
+function toNode(slug: string): DiagramNode {
+  const p = getProject(slug);
+  if (!p) throw new Error(`diagram: unknown project "${slug}"`);
+  return { id: p.slug, name: p.name, label: p.nodeLabel, metric: p.metrics[0]?.value, accent: p.accent, href: `/work/${p.slug}` };
+}
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
@@ -73,10 +82,13 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Step 2 replaces this box with the live system diagram */}
-          <div className="mt-12 grid aspect-[1160/470] min-h-56 place-items-center rounded-2xl border border-dashed border-line bg-paper-raised text-sm text-muted">
-            Live system diagram (step 2)
-          </div>
+          <SystemDiagram
+            gateway={toNode(diagram.gateway)}
+            services={[diagram.korelexNode, ...diagram.services.map(toNode)]}
+            boundaryLabel={diagram.boundaryLabel}
+            latency={getProject(diagram.gateway)!.metrics[0].value}
+            caption={diagram.caption}
+          />
 
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {proofStrip.map((p, i) => (

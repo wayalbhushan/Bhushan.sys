@@ -509,6 +509,26 @@ export const skills: Record<string, string[]> = {
   Security: ["Burp Suite", "Metasploit", "Nmap", "Postman", "sqlmap", "VAPT", "malware analysis", "MITRE ATT&CK", "deep packet inspection", "SARIF", "CycloneDX"],
 };
 
+/**
+ * The hero diagram: a visitor, Warden as the gateway, and the other
+ * projects behind it. aibom sits inside the Korelex AI boundary because
+ * it is company work, not a personal project.
+ */
+export const diagram = {
+  gateway: "warden",
+  boundaryLabel: "Korelex AI",
+  korelexNode: {
+    id: "aibom",
+    name: "aibom",
+    label: "AI supply-chain scanner",
+    accent: "#7A8699",
+    href: "/#now",
+  },
+  /** Featured projects drawn behind the gateway, top to bottom after aibom. */
+  services: ["supportlens", "astra", "nexusdb", "aegis-dpi", "cursorwire"],
+  caption: "My projects drawn as one system. Each box opens the project.",
+} as const;
+
 /** Every TODO left on the site, so nothing ships unnoticed. */
 export const openTodos = [
   "Resume PDF",

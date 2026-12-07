@@ -105,3 +105,35 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* System diagram: lines draw in once, requests travel the lines. */
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 0.9s var(--ease-out-soft) forwards;
+}
+@keyframes travel-down {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+.travel-down {
+  animation: travel-down 3.2s linear infinite;
+}
+[data-paused="true"] .travel-down {
+  animation-play-state: paused;
+}
