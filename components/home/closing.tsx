@@ -1,8 +1,7 @@
-import { ArrowUpRight, FileText, Mail, MapPin, Medal } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Medal, Phone } from "lucide-react";
 import { BigNumber } from "@/components/big-number";
 import { Section } from "@/components/container";
 import { achievementIcons, GitHubIcon, LinkedInIcon } from "@/components/icons";
-import { Todo } from "@/components/todo";
 import { achievements, identity } from "@/content/site";
 import { CopyEmail } from "./copy-email";
 
@@ -42,10 +41,10 @@ export function AchievementsSection() {
 
 export function ContactSection() {
   const links = [
+    { href: identity.phone.href, label: "Phone", detail: identity.phone.display, icon: Phone },
     { href: identity.links.github, label: "GitHub", detail: "wayalbhushan", icon: GitHubIcon },
     { href: identity.links.linkedin, label: "LinkedIn", detail: "Profile", icon: LinkedInIcon },
-    { href: identity.resume.href, label: "Resume", detail: "PDF", icon: FileText, todo: identity.resume.todo },
-  ].filter((c) => c.href || process.env.NODE_ENV !== "production");
+  ];
 
   return (
     <Section id="contact" icon={Mail} label="Contact" title={`Looking for ${identity.lookingFor}`}>
@@ -84,7 +83,6 @@ export function ContactSection() {
               <span className="min-w-0 flex-1">
                 <span className="block font-medium">{c.label}</span>
                 <span className="block truncate text-sm text-muted">{c.detail}</span>
-                <Todo note={c.todo} />
               </span>
             </>
           );

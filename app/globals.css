@@ -13,7 +13,9 @@
   --line: #2e343b;
   --signal: #ff6a33;
   --reject: #ff6b7d;
-  --accent-mix: 62%; /* project accents are lightened so they stay readable */
+  /* Project accents are mixed toward --accent-target so text in them passes AA contrast. */
+  --accent-mix: 62%;
+  --accent-target: white;
   color-scheme: dark;
 }
 
@@ -26,7 +28,8 @@
   --line: #d8d4c8;
   --signal: #ff5b1f;
   --reject: #c2253a;
-  --accent-mix: 100%;
+  --accent-mix: 72%;
+  --accent-target: black;
   color-scheme: light;
 }
 
@@ -54,6 +57,8 @@
     background: var(--color-paper);
     color: var(--color-ink);
     transition: background-color 0.25s, color 0.25s;
+    /* Keep focused and anchored elements clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -75,7 +80,7 @@
 
 /* Set --accent inline on an element; these read a theme-safe version of it. */
 @utility text-accent {
-  color: color-mix(in oklab, var(--accent) var(--accent-mix), white);
+  color: color-mix(in oklab, var(--accent) var(--accent-mix), var(--accent-target));
 }
 @utility bg-accent-soft {
   background: color-mix(in oklab, var(--accent) 16%, transparent);
@@ -103,6 +108,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

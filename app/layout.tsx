@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import { Anybody, Doto, Geologica } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -27,11 +28,14 @@ const doto = Doto({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${identity.name}: backends, AI agents and systems software`,
     template: `%s · ${identity.name}`,
   },
   description: identity.positioning,
+  openGraph: { type: "website", siteName: identity.name },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

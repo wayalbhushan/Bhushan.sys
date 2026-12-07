@@ -44,7 +44,7 @@ const box = (x: number, y: number, w: number, h: number): CSSProperties => ({
   height: pct(h, H),
 });
 const edge = (y: number) => `M${GATEWAY.x + GATEWAY.w},235 C640,235 650,${y} ${SERVICE_X},${y}`;
-const accentFg = (accent: string) => `color-mix(in oklab, ${accent} var(--accent-mix), white)`;
+const accentFg = (accent: string) => `color-mix(in oklab, ${accent} var(--accent-mix), var(--accent-target))`;
 
 function NodeIcon({ id, className, style }: { id: string; className?: string; style?: CSSProperties }) {
   const icon: LucideIcon = projectIcon[id] ?? Package;
@@ -170,7 +170,6 @@ export function SystemDiagram({ gateway, services, boundaryLabel, latency, capti
         {/* Gateway */}
         <Link
           href={gateway.href}
-          aria-label={`${gateway.name}: ${gateway.label}`}
           onMouseEnter={() => setActive(gateway.id)}
           onMouseLeave={() => setActive(null)}
           onFocus={() => setActive(gateway.id)}
@@ -192,7 +191,6 @@ export function SystemDiagram({ gateway, services, boundaryLabel, latency, capti
             <Link
               key={s.id}
               href={s.href}
-              aria-label={`${s.name}: ${s.label}`}
               onMouseEnter={() => setActive(s.id)}
               onMouseLeave={() => setActive(null)}
               onFocus={() => setActive(s.id)}
@@ -221,7 +219,7 @@ export function SystemDiagram({ gateway, services, boundaryLabel, latency, capti
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
-          className="absolute bottom-3 left-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-paper-raised px-4 text-sm text-muted hover:text-ink"
+          className="absolute bottom-3 left-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-paper-raised px-4 text-sm text-muted hover:text-ink motion-reduce:hidden"
         >
           {paused ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
           {paused ? "Play" : "Pause"}

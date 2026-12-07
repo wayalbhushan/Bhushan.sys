@@ -16,7 +16,7 @@ export type SkillProject = {
   featured: boolean;
 };
 
-const accentFg = (accent: string) => `color-mix(in oklab, ${accent} var(--accent-mix), white)`;
+const accentFg = (accent: string) => `color-mix(in oklab, ${accent} var(--accent-mix), var(--accent-target))`;
 
 /**
  * Pick a skill and the projects that prove it light up.

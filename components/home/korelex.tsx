@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { BigNumber } from "@/components/big-number";
 import { Section } from "@/components/container";
 import { GitHubIcon, scanPathIcons } from "@/components/icons";
-import { Todo } from "@/components/todo";
 import { experience } from "@/content/site";
 
 function Chip({ children }: { children: ReactNode }) {
@@ -110,9 +109,7 @@ export function KorelexSection() {
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <Chip>{k.aibom.python.value}</Chip>
-            <Todo note={k.aibom.python.todo} />
             <Chip>{k.aibom.tests.value}</Chip>
-            <Todo note={k.aibom.tests.todo} />
           </div>
         </div>
 

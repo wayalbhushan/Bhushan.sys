@@ -46,3 +46,17 @@ legacy/              the previous static site, kept for reference
 - **Demo status:** a project with `wakeUrl` pings that server when its page opens, which wakes it, and says whether it answered.
 - **Console message and hidden CTF:** step 1 is printed in the browser console, step 2 is the `x-next-step` header on `/ctf` (set in `next.config.ts`), step 3 is `/ctf/rootrush`. Values live in `ctf` in `content/site.ts`.
 - **"Your browser just told me":** in the footer, computed in the visitor's browser and never sent.
+
+## Accessibility check
+
+`npm run audit:a11y` runs axe (WCAG 2.2 AA) on every page in both themes at desktop and phone width, and checks for sideways scrolling and that reduced motion stops all animation. Run it against a production build on port 3100 (`npm run build`, then `npm start -- -p 3100`). Set `CHROME_PATH` if Chrome isn't in the default Windows location.
+
+## Search and sharing
+
+- `app/sitemap.ts` lists the home page and every project page; `app/robots.ts` keeps `/ctf` out of search.
+- Share images are drawn by `components/share-card.tsx`: one for the site (`app/opengraph-image.tsx`) and one per project in its colour (`app/work/[slug]/opengraph-image.tsx`). The tab icon is `app/icon.svg`.
+- Absolute URLs come from `lib/site-url.ts`: `NEXT_PUBLIC_SITE_URL` if set (use it for a custom domain), otherwise Vercel's production domain.
+
+## Deploying
+
+The Vercel project is linked to this GitHub repo, so every push to `main` deploys to production and every other branch gets a preview URL. To deploy by hand: `npx vercel --prod`.

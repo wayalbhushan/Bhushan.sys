@@ -92,18 +92,16 @@ export const identity = {
     school: "IIIT Bhopal",
     from: "Aug 2023",
     to: "May 2027",
-    /** Hidden until Bhushan approves showing it. */
-    cgpa: { value: "7.82", show: false },
   },
   lookingFor:
     "SDE, backend and AI engineering roles. Internship or full-time.",
   email: "wayalbhushan7144@gmail.com",
+  /** Added at Bhushan's request (Dec 2026), overriding the earlier "no phone on the site" rule. */
+  phone: { display: "+91 74473 73760", href: "tel:+917447373760" },
   links: {
     github: "https://github.com/wayalbhushan",
     linkedin: "https://www.linkedin.com/in/bhushan-wayal-b71w44/",
   },
-  resume: { href: "", todo: "TODO(bhushan): resume PDF" },
-  photo: { src: "", todo: "TODO(bhushan): optional photo" },
   domain: { value: "", todo: "TODO(bhushan): custom domain" },
 } as const;
 
@@ -156,14 +154,8 @@ export const experience = {
         "Detects AI models in code, known vulnerabilities in AI packages, MCP configuration risks, leaked AI keys and unsafe model files.",
         "Outputs CycloneDX 1.6 AI-BOMs and SARIF results that show each finding on the exact line of a pull request.",
       ],
-      python: {
-        value: "Python 3.9 to 3.14",
-        todo: "TODO(bhushan): README says 'Python 3.9 or newer'. Confirm wording.",
-      },
-      tests: {
-        value: "1,000+ automated tests",
-        todo: "TODO(bhushan): confirm exact test count",
-      },
+      python: { value: "Python 3.9 to 3.14" },
+      tests: { value: "1,000+ automated tests" },
     },
     scanPaths: [
       {
@@ -228,42 +220,49 @@ export const featured: Project[] = [
   {
     slug: "warden",
     name: "Warden",
-    tagline: "API gateway with a built-in MCP server",
-    nodeLabel: "gateway · auth · rate limit · MCP",
+    tagline: "API security gateway, vulnerability scanner and MCP server",
+    nodeLabel: "WAF · SSRF · BOLA · MCP",
     accent: "#FF5B1F",
     repo: "https://github.com/wayalbhushan/warden",
     problem:
       "Finding an IDOR in my own VaultX app is what led me to build Warden.",
     built: [
-      "A Go gateway in front of backend services, handling routing, authentication and rate limiting for every request.",
-      "A real MCP server with 3 structured tools. An AI agent can pull recent scans, the findings for one scan, or a summary of critical issues.",
-      "Each tool returns a structured response, with a clear error when data is missing.",
+      "A Go gateway in front of backend services. Every request passes metrics, a Redis rate limiter (429 with Retry-After), JWT auth and a security engine before it is proxied on.",
+      "The security engine blocks SQL, NoSQL and command injection by signature, stops SSRF by resolving the target and refusing private ranges, loopback and the cloud metadata address, and catches BOLA by tracking who owns each resource in Redis.",
+      "A scanner mode (warden -scan) reads an OpenAPI 3.0 spec and tests a live API for missing auth, one user reaching another user's objects, and rate limits. Findings go to a JSON report and the database.",
+      "An Admin API in Gin and GORM to browse findings by severity and set WAF strictness and IP blocklists. It falls back to SQLite when PostgreSQL is down.",
+      "A real MCP server with 3 tools, so an AI agent can pull recent scans, the findings for one scan, or the critical issues across all scans.",
     ],
     hardest:
-      "Keeping rate limiting cheap. A Redis sliding window adds under 3.5 ms per request.",
+      "Keeping every check cheap. Rate limiting, auth, the injection, SSRF and BOLA checks together add under 3.5 ms per request.",
     metrics: [
-      { value: "<3.5 ms", label: "added per request by rate limiting" },
+      { value: "<3.5 ms", label: "added per request by the full check pipeline" },
+      { value: "4", label: "parts: gateway, scanner, Admin API, MCP server" },
       { value: "3", label: "structured MCP tools" },
       { value: "7", label: "build phases, each tested on its own, failure cases included" },
     ],
-    stack: ["Go", "PostgreSQL", "Redis", "MCP"],
-    proves: ["Go", "PostgreSQL", "Redis", "MCP", "REST APIs"],
+    stack: ["Go", "Gin", "GORM", "PostgreSQL", "SQLite", "Redis", "Prometheus", "MCP"],
+    proves: ["Go", "PostgreSQL", "Redis", "Prometheus", "MCP", "REST APIs", "VAPT"],
     preview: {
       kind: "terminal",
       alt: "Warden gateway logs showing requests, a rate-limited request and an MCP tool call",
       todo: "TODO(bhushan): real terminal output from a Warden run",
     },
     flow: [
-      { title: "Every request", steps: ["Client", "Warden: routing, auth, rate limit", "Backend services"] },
+      {
+        title: "Every request",
+        steps: ["Client", "Rate limit (Redis)", "JWT auth", "Injection · SSRF · BOLA checks", "Backend services"],
+      },
+      {
+        title: "Scanner",
+        steps: ["OpenAPI 3.0 spec", "warden -scan", "Missing auth · BOLA · rate limit tests", "JSON report and database"],
+      },
       {
         title: "AI agent over MCP",
         steps: ["AI agent", "Warden MCP server", "Recent scans · Findings for one scan · Critical summary"],
       },
     ],
     layout: "split",
-    todo: [
-      "TODO(bhushan): README also covers injection, SSRF and BOLA detection and an OpenAPI scanner. Add?",
-    ],
   },
   {
     slug: "supportlens",
@@ -288,7 +287,6 @@ export const featured: Project[] = [
         value: "77.5%",
         label: "intent accuracy, against 48.3% for a keyword baseline",
         source: "SupportLens README",
-        todo: "TODO(bhushan): README measured this on a 120-message sample of the 200 set. Confirm wording.",
       },
       { value: "47", label: "pytest tests" },
       { value: "27", label: "design decisions documented with reasons" },
@@ -336,12 +334,10 @@ export const featured: Project[] = [
       {
         value: "94.27%",
         label: "Random Forest accuracy",
-        todo: "TODO(bhushan): brief says TUANDROMD, README says CICMalDroid 2020. Which dataset?",
       },
       {
         value: "99.1%",
         label: "Random Forest accuracy on the second dataset",
-        todo: "TODO(bhushan): confirm dataset name for 99.1%",
       },
     ],
     stack: ["Python", "Flask", "Celery", "Redis", "PostgreSQL", "Docker", "scikit-learn", "SHAP"],
@@ -379,12 +375,10 @@ export const featured: Project[] = [
       {
         value: "5.4x",
         label: "faster than brute force at scale, benchmarked with KD-Tree on the same data",
-        todo: "TODO(bhushan): not in the README. Share the benchmark output.",
       },
       {
         value: "170 to 186",
         label: "operations per second under concurrent load",
-        todo: "TODO(bhushan): share the load test output",
       },
     ],
     stack: ["C++17", "HNSW", "SIMD/AVX", "Ollama", "Next.js"],
@@ -412,16 +406,15 @@ export const featured: Project[] = [
     built: [
       "Parses every packet by hand from the PCAP file, with no capture library.",
       "Extracts the server name from TLS Client Hello packets and drops flows matching blocked applications.",
-      "Pipeline: 1 reader, 4 load balancers, 16 workers.",
+      "By default 1 reader, 2 load balancers, 4 workers and an output writer. The --lbs and --fps flags scale it, for example to 4 load balancers and 16 workers.",
     ],
     hardest:
       "A connection must never split across threads. FNV-1a on the five-tuple pins it to one worker. Hot data is aligned to 64-byte cache lines to avoid false sharing; atomics and shared_mutex do the rest.",
     metrics: [
       { value: "580K+", label: "packets processed" },
       {
-        value: "1 / 4 / 16",
-        label: "reader, load balancers, workers",
-        todo: "TODO(bhushan): README diagram shows 1 / 2 / 4. Which is current?",
+        value: "1 / 2 / 4",
+        label: "reader, load balancers, workers by default",
       },
     ],
     stack: ["C++17", "multithreading", "networking", "CMake"],
@@ -544,22 +537,22 @@ export const moreBuilds: CompactProject[] = [
     name: "VulnSense-Pro",
     line: "Network IDS with a multithreaded terminal UI, Shannon-entropy DNS exfiltration detection and exposed JWT and AWS credential sniffing.",
     stack: ["Python"],
+    repo: "https://github.com/wayalbhushan/VulnSense-Pro",
     proves: ["Python", "multithreading"],
-    todo: "TODO(bhushan): repo URL",
   },
   {
     name: "Nonce",
     line: "React Native TOTP authenticator that keeps secrets in the OS Keychain and Keystore.",
     stack: ["React Native"],
+    repo: "https://github.com/wayalbhushan/Nonce",
     proves: ["React Native"],
-    todo: "TODO(bhushan): repo URL",
   },
   {
     name: "SplitSettle",
-    line: "A C# and .NET 8 port of SplitLedger.",
+    line: "SplitLedger rebuilt on a different stack: the same group expense settlement, in C# and .NET 8.",
     stack: ["C#", ".NET 8"],
-    proves: [],
-    todo: "TODO(bhushan): repo URL and one line on what changed",
+    repo: "https://github.com/wayalbhushan/Split-Settle",
+    proves: ["C#", ".NET 8"],
   },
 ];
 
@@ -577,8 +570,8 @@ export const achievements = [
 ] as const;
 
 export const skills: Record<string, string[]> = {
-  Languages: ["C++17", "Go", "Python", "Java", "TypeScript", "JavaScript", "SQL", "Bash"],
-  Backend: ["FastAPI", "Django REST Framework", "Flask", "Spring Boot", "Node.js", "Express", "REST APIs", "Celery"],
+  Languages: ["C++17", "Go", "Python", "Java", "C#", "TypeScript", "JavaScript", "SQL", "Bash"],
+  Backend: ["FastAPI", "Django REST Framework", "Flask", "Spring Boot", ".NET 8", "Node.js", "Express", "REST APIs", "Celery"],
   Frontend: ["React", "Next.js", "TypeScript", "WebSocket", "React Native"],
   Data: ["PostgreSQL", "pgvector", "Supabase", "MongoDB", "Redis"],
   AI: ["RAG", "MCP", "embeddings", "LLM evaluation", "LLM-as-judge", "Ollama", "Gemini", "Groq", "Claude", "scikit-learn", "SHAP"],
@@ -621,17 +614,7 @@ export const ctf = {
 
 /** Every TODO left on the site, so nothing ships unnoticed. */
 export const openTodos = [
-  "Resume PDF",
   "Custom domain",
-  "Optional photo",
-  "Show CGPA 7.82 or not (hidden by default)",
-  "aibom exact test count and Python version wording",
-  "SupportLens: 120-message sample wording",
-  "ASTRA: dataset labels for 94.27% and 99.1%",
-  "NexusDB: benchmark output for 5.4x and 170 to 186 ops/s",
-  "Aegis DPI: 1/4/16 vs README 1/2/4",
-  "Warden: add injection, SSRF, BOLA detection from README?",
-  "Repo URLs: VulnSense-Pro, Nonce, SplitSettle (plus what changed)",
   "Project previews: ASTRA and NexusDB screenshots, Warden and Aegis DPI terminal output",
 ] as const;
 
